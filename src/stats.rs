@@ -1,4 +1,4 @@
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::sync::{Arc, Mutex};
 
 /// Holds the raw counters — lives inside a Mutex, never shared directly.
@@ -10,7 +10,7 @@ struct Stats {
 }
 
 /// What we serialize to JSON for the /proxy-stats endpoint.
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 pub struct StatsSnapshot {
     pub total_requests: u64,
     pub total_errors: u64,
